@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Cookie Transfer</h2>
+    <p class="subtitle">Export cookies on source machine, import on target.</p>
+
+    <div class="section">
+      <h3>Step 1 — Export</h3>
+      <button id="exportBtn" class="btn btn-export">Export All Cookies</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <h3>Step 2 — Import</h3>
+      <button id="importBtn" class="btn btn-import">Import Cookies from File</button>
+      <input type="file" id="fileInput" accept=".json" hidden>
+    </div>
+
+    <div id="progress" class="progress" hidden>
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
+    <div id="status" class="status"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

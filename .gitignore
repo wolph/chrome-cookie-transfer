@@ -1,0 +1,15 @@
+﻿# Export files — never commit these!
+chrome_cookies_export.json
+*.json
+!manifest.json
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
