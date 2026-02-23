@@ -4,8 +4,9 @@
   "private": true,
   "description": "Export and import browser cookies between Chrome installations.",
   "scripts": {
-    "build": "tsc && cp src/popup.html src/popup.css dist/src/ && cp manifest.json dist/ && cp -r icons dist/",
-    "typecheck": "tsc --noEmit"
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "watch": "tsc --watch"
   },
   "devDependencies": {
     "@types/chrome": "^0.0.287",

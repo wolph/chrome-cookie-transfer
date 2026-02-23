@@ -52,6 +52,16 @@ function disableButtons(disabled: boolean): void {
   importBtn.disabled = disabled;
 }
 
+/** Minimal runtime check that an object looks like a cookie. */
+function isValidCookie(obj: unknown): obj is chrome.cookies.Cookie {
+  return (
+    typeof obj === "object" &&
+    obj !== null &&
+    typeof (obj as Record<string, unknown>).name === "string" &&
+    typeof (obj as Record<string, unknown>).domain === "string"
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /*  Export                                                             */
 /* ------------------------------------------------------------------ */
@@ -128,17 +138,26 @@ fileInput.addEventListener("change", async (e: Event) => {
 
     /* Accept both wrapped format { _meta, cookies } and plain array */
     const parsed: unknown = JSON.parse(text);
+    let rawCookies: unknown[];
     if (Array.isArray(parsed)) {
-      cookies = parsed as chrome.cookies.Cookie[];
+      rawCookies = parsed;
     } else if (
       parsed !== null &&
       typeof parsed === "object" &&
       "cookies" in parsed &&
       Array.isArray((parsed as CookieExportPayload).cookies)
     ) {
-      cookies = (parsed as CookieExportPayload).cookies;
+      rawCookies = (parsed as CookieExportPayload).cookies;
     } else {
       throw new Error("Invalid format: expected an array or { cookies: [...] }");
+    }
+
+    /* Validate each entry has required cookie properties */
+    cookies = rawCookies.filter(isValidCookie);
+    if (cookies.length === 0) {
+      throw new Error(
+        "No valid cookies found. Each cookie must have at least 'name' and 'domain' properties.",
+      );
     }
 
     const total: number = cookies.length;
