@@ -1,0 +1,15 @@
+{
+  "name": "chrome-cookie-transfer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Export and import browser cookies between Chrome installations.",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "typescript": "^5.7.0"
+  }
+}
